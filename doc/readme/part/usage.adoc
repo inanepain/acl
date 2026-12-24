@@ -1,0 +1,104 @@
+= Usage
+
+Roles, resources and privileges must be added before they are used. Unknown names throw an `InvalidArgumentException`, so a typing mistake never silently changes access.
+
+.Define and query
+[source,php]
+----
+use Inane\Acl\Acl;
+
+$acl = new Acl()
+    ->addPrivilege('read', 'edit', 'delete')
+    ->addRole('guest')
+    ->addRole('editor', ['guest'])
+    ->addResource('blog')
+    ->addResource('post', 'blog');
+
+$acl->allow('guest', 'blog', 'read')
+    ->allow('editor', 'blog', null)      // every privilege
+    ->deny('editor', 'blog', 'delete');
+
+$acl->isAllowed('editor', 'post', 'read');   // true
+$acl->isAllowed('editor', 'post', 'delete'); // false
+$acl->isAllowed('guest', 'post', 'edit');    // false
+$acl->getAllowedPrivileges('editor', 'post'); // ['read', 'edit']
+----
+
+In a rule, `null` means any role, resource or privilege.
+
+== Resolution
+
+Access is denied unless a rule allows it. The first matching rule wins, searching in this order:
+
+. Resource: the queried one, then each ancestor, then any resource.
+. Role: the queried one, then its parents by distance, then any role.
+. Privilege: the queried one, then any privilege.
+
+Between roles at the same distance, deny beats allow.
+
+IMPORTANT: Resources are searched first, so a rule on a nearer resource outranks a rule on a nearer role.
+
+== Conditional rules
+
+A rule with an assertion only applies when the assertion returns `true`, otherwise the search continues. Name an assertion with `addAssertion` if the rules need to be exported.
+
+[source,php]
+----
+use Inane\Acl\Acl;
+
+$acl = new Acl()
+    ->addPrivilege('edit')
+    ->addRole('member')
+    ->addResource('post')
+    ->addAssertion('isOwner', fn(Acl $acl, string $role, ?string $resource, string $privilege, array $context): bool => $context['userId'] === $context['ownerId']);
+
+$acl->allow('member', 'post', 'edit', 'isOwner');
+
+$acl->isAllowed('member', 'post', 'edit', ['userId' => 1, 'ownerId' => 1]); // true
+$acl->isAllowed('member', 'post', 'edit', ['userId' => 1, 'ownerId' => 2]); // false
+----
+
+== Enums
+
+[source,php]
+----
+use Inane\Acl\Acl;
+
+enum Role: string {
+    case Admin = 'admin';
+}
+
+$acl = new Acl()
+    ->addRole(Role::Admin)
+    ->addPrivilege('manage')
+    ->allow(Role::Admin, null, null);
+
+$acl->isAllowed(Role::Admin, null, 'manage'); // true
+----
+
+== Arrays
+
+`fromArray` accepts roles and resources in any order. Every rule needs `type`, `role`, `resource` and `privilege`; unknown keys are rejected.
+
+[source,php]
+----
+use Inane\Acl\Acl;
+
+$acl = Acl::fromArray([
+    'privileges' => ['read'],
+    'roles'      => ['guest' => [], 'editor' => ['guest']],
+    'resources'  => ['blog' => null, 'blog.post' => 'blog'],
+    'rules'      => [
+        ['type' => 'allow', 'role' => 'guest', 'resource' => 'blog', 'privilege' => 'read'],
+    ],
+]);
+
+$acl->isAllowed('editor', 'blog.post', 'read'); // true
+$config = $acl->toArray();
+----
+
+`toArray` throws a `RuntimeException` if a rule has an unnamed assertion, rather than exporting the rule without its condition.
+
+== Removing
+
+`removeRole`, `removeResource` and `removePrivilege` also remove the related rules. Removing a resource removes its descendants. `removeRule` removes the rule set for exactly the given role, resource and privilege.

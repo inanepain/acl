@@ -1,0 +1,2 @@
+src/**/*.php filter=tagger
+tests/**/*.php filter=tagger

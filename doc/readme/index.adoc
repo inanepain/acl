@@ -1,0 +1,42 @@
+= inanepain/acl image:./icon.png[title=inanepain/acl,25]
+// tag::tagConfig[]
+:author: Philip Michael Raab
+:email: <philip@cathedral.co.za>
+:description: Create, manage and query access control lists with roles, resources and privileges.
+:keywords: inanepain, library, acl, access control, permissions, roles, resources, privileges, authorisation, php
+:homepage: https://github.com/inanepain/acl
+:revnumber: 0.1.0
+:revdate: 2026-12-24
+:copyright: Unlicense
+:experimental:
+:hide-uri-scheme:
+:icons: font
+:source-highlighter: highlight.js
+:toc: left
+:sectnumlevels: 5
+:sectanchors:
+:idprefix: topic-
+:idseparator: -
+:pkg-vendor: inanepain
+:pkg-name: acl
+:pkg-id: {pkg-vendor}/{pkg-name}
+// end::tagConfig[]
+
+== image:./icon.png[title={pkg-id},25] {pkg-id}
+
+{description}
+
+- Roles that inherit from any number of roles
+- Resources with a single parent
+- Allow and deny rules, denied by default
+- Conditional rules using closures or `AssertionInterface`
+- Strings or backed enums as names
+- Array import and export
+
+<<<
+
+include::./part/install.adoc[leveloffset=+1]
+
+<<<
+
+include::./part/usage.adoc[leveloffset=+1]

@@ -1,0 +1,19 @@
+= Changelog: inanepain/acl
+:author: Philip Michael Raab
+:email: <philip@cathedral.co.za>
+:keywords: inanepain, library, acl, access control, permissions, roles, resources, privileges, authorisation, php
+:description: Create, manage and query access control lists with roles, resources and privileges.
+:revnumber: 0.1.0
+:revdate: 2026-12-24
+:copyright: Unlicense
+:experimental:
+:hide-uri-scheme:
+:icons: font
+:source-highlighter: highlight.js
+:sectnums!:
+:toc: auto
+:sectanchors:
+
+== History
+
+include::./release/0.0.0.adoc[leveloffset=+2]

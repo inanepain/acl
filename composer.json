@@ -1,0 +1,91 @@
+{
+    "name": "inanepain/acl",
+    "description": "Create, manage and query access control lists with roles, resources and privileges.",
+    "type": "library",
+    "license": "Unlicense",
+    "homepage": "https://github.com/inanepain/acl",
+    "readme": "README.adoc",
+    "authors": [
+        {
+            "name": "Philip Michael Raab",
+            "email": "philip@cathedral.co.za",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "email": "philip@cathedral.co.za",
+        "issues": "https://github.com/inanepain/acl/issues"
+    },
+    "keywords": [
+        "inanepain",
+        "acl",
+        "access-control",
+        "permissions",
+        "roles",
+        "resources",
+        "privileges",
+        "authorisation",
+        "php"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Inane\\Acl\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Inane\\Acl\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "preferred-install": "dist",
+        "optimize-autoloader": true,
+        "discard-changes": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=8.6",
+        "inanepain/stdlib": ">=0.9.0 || dev-master || dev-develop"
+    },
+    "require-dev": {},
+    "scripts": {
+        "mk-doc-dir": [
+            "mkdir -p doc/{changelog,readme}",
+            "mkdir -p doc/changelog/release",
+            "mkdir -p doc/readme/part",
+            "touch doc/{changelog,readme}/index.adoc",
+            "touch doc/changelog/release/0.0.0.adoc",
+            "touch doc/readme/part/install.adoc"
+        ],
+        "build": [
+            "echo \"Library: inanepain/$(basename $(pwd))\"",
+            "echo build: all...",
+            "@build-changelog",
+            "@build-readme",
+            "echo build: done!"
+        ],
+        "build-win": [
+            "@build-changelog-win",
+            "@build-readme-win"
+        ],
+        "build-changelog": [
+            "echo building: changelog...",
+            "rm -f CHANGELOG.adoc",
+            "asciidoctor-reducer -o CHANGELOG.adoc doc/changelog/index.adoc"
+        ],
+        "build-changelog-win": [
+            "del CHANGELOG.adoc",
+            "asciidoctor-reducer -o CHANGELOG.adoc doc/changelog/index.adoc"
+        ],
+        "build-readme": [
+            "echo building: readme...",
+            "rm -f README.adoc",
+            "asciidoctor-reducer -o README.adoc doc/readme/index.adoc"
+        ],
+        "build-readme-win": [
+            "del README.adoc",
+            "asciidoctor-reducer -o README.adoc doc/readme/index.adoc"
+        ]
+    }
+}
