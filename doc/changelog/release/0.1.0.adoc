@@ -1,0 +1,7 @@
+= 0.1.0 (2026 Dec 24)
+:revnumber: 0.1.0
+:revdate: 2026-12-24
+
+* new: access control lists with roles, resources and privileges.
+* new: role and resource inheritance.
+* new: conditional rules, backed enum names, array import and export.

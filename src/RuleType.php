@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id$
+ * $Id: fatal: No names found, cannot describe anything.$
  *
  * $Date$
  *
@@ -25,7 +25,7 @@ namespace Inane\Acl;
 /**
  * Type of access rule.
  *
- * @version $Version$
+ * @version fatal: No names found, cannot describe anything.
  */
 enum RuleType: string {
     case Allow = 'allow';
