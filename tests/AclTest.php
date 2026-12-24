@@ -39,6 +39,8 @@ enum Level: int {
 
 /**
  * Tests for managing and querying an `Acl`.
+ *
+ * @version $Version$
  */
 final class AclTest extends TestCase {
     private Acl $acl;

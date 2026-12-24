@@ -24,6 +24,8 @@ namespace Inane\Acl;
 
 /**
  * A condition checked when a rule is matched.
+ *
+ * @version $Version$
  */
 interface AssertionInterface {
     /**

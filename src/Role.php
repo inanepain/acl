@@ -24,6 +24,8 @@ namespace Inane\Acl;
 
 /**
  * A role and the roles it inherits from.
+ *
+ * @version $Version$
  */
 final readonly class Role {
     /**

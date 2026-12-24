@@ -24,6 +24,8 @@ namespace Inane\Acl;
 
 /**
  * A resource and its optional parent resource.
+ *
+ * @version $Version$
  */
 final readonly class Resource {
     /**
