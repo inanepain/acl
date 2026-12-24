@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -36,7 +36,7 @@ use const JSON_THROW_ON_ERROR;
 /**
  * Tests for array import and export of an `Acl`.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 final class AclArrayTest extends TestCase {
     private const array CONFIG = [

@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -25,7 +25,7 @@ namespace Inane\Acl;
 /**
  * A condition checked when a rule is matched.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 interface AssertionInterface {
     /**

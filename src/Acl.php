@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -56,7 +56,7 @@ use function is_string;
  *
  * Between roles at the same distance, deny beats allow.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 class Acl implements Arrayable {
     /**

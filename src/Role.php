@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -25,7 +25,7 @@ namespace Inane\Acl;
 /**
  * A role and the roles it inherits from.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 final readonly class Role {
     /**

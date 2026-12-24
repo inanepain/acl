@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -25,7 +25,7 @@ namespace Inane\Acl;
 /**
  * A resource and its optional parent resource.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 final readonly class Resource {
     /**

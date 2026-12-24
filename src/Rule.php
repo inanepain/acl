@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -27,7 +27,7 @@ use Closure;
 /**
  * An allow or deny rule, `null` matches anything.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 final readonly class Rule {
     /**

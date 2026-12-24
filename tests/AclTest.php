@@ -5,7 +5,7 @@
  *
  * Access control lists.
  *
- * $Id: fatal: No names found, cannot describe anything.$
+ * $Id$
  *
  * $Date$
  *
@@ -40,7 +40,7 @@ enum Level: int {
 /**
  * Tests for managing and querying an `Acl`.
  *
- * @version fatal: No names found, cannot describe anything.
+ * @version $Version$
  */
 final class AclTest extends TestCase {
     private Acl $acl;
