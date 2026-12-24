@@ -1,8 +1,4 @@
-= 0.1.0-dev (2026 Xxx xx)
-:revnumber: 0.1.0
-:revdate: 2026-xx-xx
+= 0.2.0-dev (2027 Xxx xx)
+:revnumber: 0.2.0
+:revdate: 2027-xx-xx
 :revremark: -dev
-
-* new: access control lists with roles, resources and privileges.
-* new: role and resource inheritance.
-* new: conditional rules, backed enum names, array import and export.
