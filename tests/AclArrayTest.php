@@ -35,6 +35,8 @@ use const JSON_THROW_ON_ERROR;
 
 /**
  * Tests for array import and export of an `Acl`.
+ *
+ * @version $Version$
  */
 final class AclArrayTest extends TestCase {
     private const array CONFIG = [

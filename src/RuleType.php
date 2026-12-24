@@ -23,7 +23,9 @@ declare(strict_types=1);
 namespace Inane\Acl;
 
 /**
- * Type of an access rule.
+ * Type of access rule.
+ *
+ * @version $Version$
  */
 enum RuleType: string {
     case Allow = 'allow';

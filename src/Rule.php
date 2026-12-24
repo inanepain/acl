@@ -26,6 +26,8 @@ use Closure;
 
 /**
  * An allow or deny rule, `null` matches anything.
+ *
+ * @version $Version$
  */
 final readonly class Rule {
     /**

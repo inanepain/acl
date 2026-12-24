@@ -55,6 +55,8 @@ use function is_string;
  * 3. privilege: the queried one, any privilege
  *
  * Between roles at the same distance, deny beats allow.
+ *
+ * @version $Version$
  */
 class Acl implements Arrayable {
     /**
