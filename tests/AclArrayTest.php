@@ -22,6 +22,7 @@ declare(strict_types=1);
 
 namespace Inane\Acl\Tests;
 
+use Closure;
 use Inane\Acl\Acl;
 use Inane\Stdlib\Exception\InvalidArgumentException;
 use Inane\Stdlib\Exception\RuntimeException;
@@ -114,7 +115,7 @@ final class AclArrayTest extends TestCase {
     }
 
     /**
-     * @return array<string, \Closure>
+     * @return array<string, Closure>
      */
     private static function assertions(): array {
         return [

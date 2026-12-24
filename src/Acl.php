@@ -114,7 +114,7 @@ class Acl implements Arrayable {
 
         $acl = new static();
 
-        foreach ($assertions as $name => $assertion) $acl->addAssertion((string)$name, $assertion);
+        foreach ($assertions as $name => $assertion) $acl->addAssertion($name, $assertion);
 
         foreach ($config['privileges'] ?? [] as $privilege) $acl->addPrivilege(self::name($privilege));
 
@@ -125,9 +125,7 @@ class Acl implements Arrayable {
         }
         self::addInOrder($roles, $acl->addRole(...));
 
-        $resources = [];
-        foreach ($config['resources'] ?? [] as $name => $parent)
-            $resources[$name] = $parent === null ? [] : [self::name($parent)];
+        $resources = array_map(function($parent) { return $parent === null ? [] : [self::name($parent)]; }, $config['resources'] ?? []);
         self::addInOrder($resources, static fn(string $name, array $parents) => $acl->addResource($name, $parents[0] ?? null));
 
         foreach ($config['rules'] ?? [] as $rule) $acl->addRuleFromArray($rule);
@@ -149,7 +147,9 @@ class Acl implements Arrayable {
         $name = self::name($name);
         if (isset($this->roles[$name])) throw new InvalidArgumentException("Role already exists: $name");
 
-        $parents = array_values(array_unique(array_map($this->requireRole(...), $parents)));
+        $parents = array_map($this->requireRole(...), $parents)
+                |> array_unique(...)
+                |> array_values(...);
         $this->roles[$name] = new Role($name, $parents);
 
         return $this;
@@ -226,10 +226,7 @@ class Acl implements Arrayable {
         $levels = $this->roleLevels($this->requireRole($role));
         $ancestor = $this->requireRole($ancestor);
 
-        foreach ($levels as $distance => $names)
-            if ($distance > 0 && in_array($ancestor, $names, true)) return true;
-
-        return false;
+        return array_any($levels, fn($names, $distance) => $distance > 0 && in_array($ancestor, $names, true));
     }
 
     /**
