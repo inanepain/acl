@@ -111,6 +111,27 @@ $acl->isAllowed('member', 'post', 'edit', ['userId' => 1, 'ownerId' => 1]); // t
 $acl->isAllowed('member', 'post', 'edit', ['userId' => 1, 'ownerId' => 2]); // false
 ----
 
+A class based assertion implements `Inane\Acl\AssertionInterface`:
+
+[source,php]
+----
+use Inane\Acl\Acl;
+use Inane\Acl\AssertionInterface;
+
+final class IsOwner implements AssertionInterface {
+    public function assert(Acl $acl, string $role, ?string $resource, string $privilege, array $context): bool {
+        return $context['userId'] === $context['ownerId'];
+    }
+}
+----
+
+== Inspecting
+
+* `hasRole`, `hasResource` and `hasPrivilege` check that a name exists.
+* `getRole` and `getResource` return `Role` and `Resource` objects, `getRoles` and `getResources` all of them.
+* `getPrivileges` returns the privilege names and `getRules` the `Rule` objects.
+* `inheritsRole` checks whether a role inherits from another, directly or indirectly.
+
 == Enums
 
 [source,php]
